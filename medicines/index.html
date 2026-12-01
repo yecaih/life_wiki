@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家庭药箱 · 常用西药速查</title>
+<style>
+:root{--ink:#142d38;--muted:#506873;--accent:#006e69;--line:#d9e4e5}*{box-sizing:border-box}body{margin:0;background:#f4f8f8;color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:32px clamp(16px,4vw,48px)}header{background:#113f49;color:white;border-radius:20px;padding:26px clamp(22px,4vw,46px);position:relative;overflow:hidden}header:after{content:"+";position:absolute;right:4%;top:50%;transform:translateY(-52%) rotate(-10deg);font:900 180px/1 system-ui;color:#22535b;pointer-events:none}header>*{position:relative;z-index:1}small{font-size:13px;letter-spacing:.1em}h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.04em;line-height:1.2;margin:8px 0}p{margin:0}header p{color:#d2e9e7}aside{margin:14px 0 28px;background:#fff5df;color:#704811;border-left:4px solid #d99e35;padding:11px 16px;border-radius:4px}h2{font-size:19px;margin:0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 24px}button{font:inherit;background:white;border:1px solid var(--line);border-radius:24px;padding:6px 16px;cursor:pointer;color:var(--ink)}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}button:hover,summary:hover{box-shadow:inset 0 0 0 1px #6ca5a0}:focus-visible{outline:3px solid #00898a;outline-offset:2px}.heading{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}#count,small,dt{font-size:14px}#count{color:var(--muted)}.sheet{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.cols,summary{display:grid;grid-template-columns:1.3fr 1.1fr .9fr 1.2fr 22px;align-items:center;gap:15px;padding:16px 20px}.cols{background:#eaf2f2;color:var(--muted);font-weight:600;font-size:13px;padding-block:9px}details+details{border-top:1px solid var(--line)}summary{cursor:pointer;list-style:none;min-height:80px}summary::-webkit-details-marker{display:none}summary strong{font-size:17px}summary:after{content:'＋';color:var(--accent);font-weight:bold}details[open]>summary:after{content:'−'}details[open]>summary{background:#f0f8f7}summary span{font-size:15px}.expanded{padding:0 20px 16px}.expanded dl{margin:0}.expanded dt{font-weight:bold;margin-top:12px}.expanded dd{margin:0;color:var(--muted)}a{color:var(--accent);display:inline-block;margin-top:10px}footer{margin:18px 0;color:var(--muted);font-size:14px}
+@media(max-width:740px){main{padding-top:16px}.cols{display:none}summary{grid-template-columns:1fr 22px;gap:3px;padding:14px 16px}summary>*{grid-column:1}summary:after{grid-column:2;grid-row:1}summary span:before{content:attr(data-label)' · ';color:var(--muted);font-size:13px}header:after{opacity:.5}}
+</style>
+<main>
+<header><small>家庭药箱　/　成人口服药</small><h1>常用西药速查</h1><p>按用途筛选，再对照具体症状。点开药名查看成分与副作用。</p></header>
+<aside><strong>用药前先核对：</strong>看清有效成分、每次用量和服用间隔；同时使用多种药时，先确认能否合用。</aside>
+<h2 id="filter-title">按用途筛选</h2><nav aria-labelledby="filter-title" id="filters"></nav>
+<div class="heading"><h2>药品对照</h2><span id="count" role="status"></span></div>
+<div class="sheet"><div class="cols" aria-hidden="true"><span>药品通用名</span><span>针对症状</span><span>服药时间</span><span>主要风险</span></div><section id="cards" aria-label="药品对照清单"></section></div><noscript>请启用 JavaScript 查看药品。</noscript>
+<footer>筛选结果仅供了解药品，不能判断病因。请按手中药品说明书使用；儿童、孕哺期人群、有肝肾疾病或正在服其他药的人，请先咨询医生或药师。若出现呼吸困难或面唇肿胀，请立即就医。</footer>
+</main>
+<script>
+const medicines = [
+ {name:'复方氨酚烷胺胶囊',brief:['感冒发热、头痛、流涕','一般可饭后服','可能困倦，勿开车'],category:'感冒缓解',use:'缓解感冒伴随的发热、头痛、流鼻涕和打喷嚏。只有一种症状时，其他成分可能用不上。',ingredients:'对乙酰氨基酚（退热止痛）、马来酸氯苯那敏（减轻流涕、喷嚏）、盐酸金刚烷胺、咖啡因、人工牛黄。',meal:'一般可以饭后服；具体按所购产品说明书。',effects:'可能头晕、困倦、口干、恶心或上腹不适。服药期间不要饮酒、开车或操作机械。本药已含对乙酰氨基酚，请勿自行叠加含该成分的药；怀疑过量应立即就医。'},
+ {name:'对乙酰氨基酚（单方）',brief:['发热、头痛、牙痛','饭前饭后均可','过量可严重伤肝'],category:'退热止痛',use:'用于退热，也可缓解轻至中度头痛、牙痛等。不能缓解流鼻涕，也不能治疗牙痛的病因。',ingredients:'仅含对乙酰氨基酚一种活性成分，又称扑热息痛。',meal:'普通口服片饭前、饭后均可，用水送服。',effects:'按说明书服用时通常耐受良好，少数人可有皮疹等过敏反应。过量可能造成严重肝损伤。'},
+ {name:'布洛芬（单方）',brief:['发热、头痛、牙痛、痛经','宜随餐或饭后服','有胃肠出血风险'],category:'退热止痛',use:'用于退热，缓解头痛、牙痛和痛经等疼痛。',ingredients:'布洛芬。普通片和缓释制剂的服用间隔不同，请核对剂型。',meal:'可以随餐或饭后服，有助于减轻胃部不适，但不能消除消化道出血风险。',effects:'可能胃痛、恶心或消化不良。有消化道溃疡或出血史者不要自行服用。出现黑便或呕血应立即就医。'},
+ {name:'氯雷他定（单方）',brief:['过敏性流涕、喷嚏、眼鼻痒','饭前饭后均可','少数人会困倦'],category:'抗过敏',use:'缓解过敏性鼻炎引起的流清涕、打喷嚏、眼鼻发痒。首先要区分过敏和感冒。',ingredients:'氯雷他定，一种抗组胺药。',meal:'普通口服片可以饭后服，也可以空腹服。',effects:'部分人会困倦，出现困意时不要开车。不要自行与含氯苯那敏的复方感冒药合用。'},
+ {name:'口服补液盐散（Ⅲ）',category:'胃肠用药',brief:['腹泻时补水、补盐','不必等到饭后','按包装水量冲配'],use:'预防或纠正腹泻导致的轻至中度脱水，不能直接止泻。若喝不进水、尿量明显减少或精神萎靡，应及时就医。',ingredients:'葡萄糖、氯化钠、氯化钾、枸橼酸钠。',meal:'与进餐无严格关系。按包装标注的水量溶解整袋，小口多次喝，不额外加糖或盐。',effects:'喝得太快可能恶心、呕吐。冲得过浓可能引起电解质紊乱。'},
+ {name:'乳果糖口服溶液',category:'胃肠用药',brief:['便秘、排便困难','饭前饭后均可','可能腹胀、腹泻'],use:'帮助软化粪便，通常需要一至两天或更久才起效，不要因当天未排便就自行加量。',ingredients:'乳果糖。',meal:'可随餐或在两餐之间服用，尽量每天在相同时间服用。',effects:'可能胀气、腹痛或腹泻。若腹痛明显并伴呕吐、停止排气，应就医排除肠梗阻。'},
+ {name:'铝碳酸镁咀嚼片',category:'胃肠用药',brief:['偶发反酸、烧心','通常餐后 1～2 小时','可能影响其他药吸收'],use:'短时缓解胃酸引起的反酸、烧心。症状反复出现时应查明原因。',ingredients:'铝碳酸镁。',meal:'通常餐后 1～2 小时嚼碎后吞服，具体按产品要求。',effects:'可能便秘或稀便。可影响部分抗生素等药物的吸收，间隔时间请药师按具体药品确认。'},
+ {name:'氢溴酸右美沙芬片',category:'镇咳祛痰',brief:['无痰的刺激性干咳','通常可饭后服','处方药，可能嗜睡'],use:'抑制咳嗽反射，适用于部分干咳；痰多时不要自行镇咳，以免痰液难以排出。',ingredients:'氢溴酸右美沙芬（单方）。在中国大陆按第二类精神药品管理，须凭处方使用。',meal:'通常可饭后服，具体遵医嘱。',effects:'可能头晕、嗜睡或恶心。正在使用某些抗抑郁药时可发生严重相互作用；使用单胺氧化酶抑制剂期间及停药后 14 天内禁用。'},
+ {name:'盐酸氨溴索片',category:'镇咳祛痰',brief:['痰黏稠、难咳出','通常饭后服','可能恶心、胃部不适'],use:'帮助稀释黏痰，使痰更容易咳出；无痰干咳通常用不上。',ingredients:'盐酸氨溴索。',meal:'普通片通常饭后用水送服。',effects:'可能恶心、胃部不适或出现皮疹。若出现皮肤起疱或黏膜破损，应停药并及时就医。'}
+];
+const cards = document.querySelector('#cards');
+const filters = document.querySelector('#filters');
+function element(tag, text){const node=document.createElement(tag); node.textContent=text; return node;}
+function createCard(drug){
+ const card=document.createElement('details');
+ const summary=document.createElement('summary');
+ summary.append(element('strong',drug.name));
+ drug.brief.forEach((value,index)=>{
+  const cell=element('span',value);
+  cell.dataset.label=['用途','服药时间','风险'][index]; summary.append(cell);
+ });
+ const details=document.createElement('dl');
+ for(const [title,body] of [['针对哪些症状',drug.use],['核心成分',drug.ingredients],['可以饭后吃吗？',drug.meal],['副作用与注意事项',drug.effects]]){
+  details.append(element('dt',title),element('dd',body));
+ }
+ const expanded=document.createElement('div'); expanded.className='expanded';
+ expanded.append(details); card.append(summary,expanded); return card;
+}
+function selectCategory(category){
+ const matches=medicines.filter(drug=>category==='全部'||drug.category===category);
+ for(const button of filters.children) button.setAttribute('aria-pressed',String(button.textContent===category));
+ cards.replaceChildren(...matches.map(createCard));
+ document.querySelector('#count').textContent=`${matches.length} 种药品`;
+}
+for(const category of ['全部',...new Set(medicines.map(drug=>drug.category))]){
+ const button=element('button',category); button.addEventListener('click',()=>selectCategory(category)); filters.append(button);
+}
+selectCategory('全部');
+</script>
+</html>
